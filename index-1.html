@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول والسيرة الذاتية</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h1,
+        h2 {
+            text-align: center;
+            color: #173b63;
+        }
+
+        input {
+            width: 75%;
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            font-size: 17px;
+        }
+
+        button {
+            padding: 12px;
+            background: #173b63;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .password-box {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        .login-button {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        #error {
+            color: red;
+            text-align: center;
+            font-weight:
+
+                bold;
+        }
+
+        #cv {
+            display: none;
+        }
+
+        .section {
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body> <!-- صفحة تسجيل الدخول -->
+    <div class="container" id="login">
+        <h1>تسجيل الدخول</h1>
+        <p>أدخل كلمة المرور لمعرفة السيرة الذاتية:</p>
+        <form id="loginForm"> <label>كلمة المرور:</label>
+            <div class="password-box"> <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                <button type="button" onclick="togglePassword()"> 👁️ </button>
+            </div> <button type="submit" class="login-button"> دخول </button>
+            <p id="error"></p>
+        </form>
+    </div> <!-- صفحة السيرة الذاتية -->
+    <div class="container" id="cv">
+        <h1>السيرة الذاتية</h1>
+        <div class="section">
+            <h2>المعلومات الشخصية</h2>
+            <p>الاسم:حسين الدرواني</p>
+            <p>التخصص: Cyber Security</p>
+        </div>
+        <div class="section">
+            <h2>نبذة شخصية</h2>
+            <p> طالب في جامعة صنعاء مهتم  بمجال امن وحمايةالانضمة والشبكات و تقنيات 
+
+                الويب وتطوير وتصميم صفحات الإنترنت. </p>
+        </div>
+        <div class="section">
+            <h2>المؤهلات العلمية</h2>
+            <p>طالب جامعي.</p>
+        </div>
+        <div class="section">
+            <h2>المهارات</h2>
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>استخدام الحاسوب</li>
+                <il> python langauge </il>
+                <il>c++ langauge</il>
+                <il>assmbly langauge</il>
+                <il>Risk management Security</il>
+                <il>cryptography</il>
+                <il> Networking Computers</il>
+            </ul>
+        </div>
+        <div class="section">
+            <h2>الأهداف</h2>
+            <p>حماية الانضمة والشبكات </p>
+            <p> تطوير المهارات البرمجية وإنشاء مواقع ويب احترافية. </p>
+        </div> <button onclick="logout()"> العودة إلى تسجيل الدخول </button>
+    </div>
+    <script> const correctPassword = "123456"; 
+    function togglePassword() { let password = document.getElementById("password"); if (password.type === "password") { password.type = "text"; } else { password.type = "password"; } }
+    document.getElementById("loginForm") .addEventListener("submit", 
+
+        function(event) {event.preventDefault(); let password = document.getElementById("password").value; if (password === correctPassword) {document.getElementById("login").style.display = "none"; document.getElementById("cv").style.display = "block";} else {document.getElementById("error").textContent = "لا يمكنك معرفة السيرة الذاتية، كلمة المرور غير صحيحة!";} }); 
+        function logout() { document.getElementById("cv") .style.display = "none"; document.getElementById("login") .style.display = "block"; document.getElementById("password").value = ""; document.getElementById("error").textContent = ""; } </script>
+</body>
+
+</html>
